@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | SamiaSells</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #172033;
+      background: #FFFFFF;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 20px;
+      border-bottom: 1px solid #E5EAF2;
+    }
+
+    header a {
+      color: #0053E6;
+      font-size: 25px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 650px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    h1 { font-size: 36px; }
+
+    .subtitle { color: #626B7B; }
+
+    .contact-box {
+      background: #F3F6FC;
+      padding: 25px;
+      border-radius: 14px;
+      margin-top: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #DDE3ED;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: #172033;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid #0053E6;
+      border-color: #0053E6;
+    }
+
+    button {
+      width: 100%;
+      background: #0053E6;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #0042B8; }
+
+    .back {
+      color: #0053E6;
+      text-decoration: none;
+    }
+
+    footer {
+      background: #F3F6FC;
+      color: #172033;
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+    footer a { color: #0053E6; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">SamiaSells.</a>
+</header>
+
+<main>
+  <h1>Get in touch.</h1>
+  <p class="subtitle">
+    Have a question, suggestion or feedback?
+    We'd love to hear from you.
+  </p>
+
+  <div class="contact-box">
+    <h2>Send us a message</h2>
+
+    <form action="https://formspree.io/f/mpwdnqpy" method="POST">
+
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name"
+        placeholder="Enter your name" required>
+
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email"
+        placeholder="you@example.com" required>
+
+      <label for="message">Your message</label>
+      <textarea id="message" name="message"
+        placeholder="Write your message here..." required></textarea>
+
+      <input type="hidden" name="_subject"
+        value="New message from SamiaSells">
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <p><a class="back" href="index.html">← Back to Home</a></p>
+</main>
+
+<footer>
+  <a href="index.html">SamiaSells Home</a>
+  <p>© 2027 SamiaSells. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
