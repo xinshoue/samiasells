@@ -1,0 +1,25 @@
+
+[
+  {
+    "id": "product-001",
+    "name": "Portable Camping Lantern",
+    "description": "A useful rechargeable lantern for camping and outdoor activities.",
+    "image": "",
+    "price": "",
+    "originalPrice": "",
+    "affiliateLink": "",
+    "categories": [
+      "camping",
+      "electronics"
+    ],
+    "tags": [
+      "outdoor",
+      "lighting",
+      "rechargeable"
+    ],
+    "featured": true,
+    "deal": false,
+    "dealExpiry": "",
+    "active": true
+  }
+]
