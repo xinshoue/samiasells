@@ -20,14 +20,75 @@
   },
 
   "products": [
-    {
-      "id": "product-001",
-      "store": "amazon",
-      "currentPrice": null,
-      "originalPrice": null,
-      "discount": null,
-      "lastChecked": "",
-      "status": "pending"
-    }
-  ]
+  {
+    "id": "product-001",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  },
+  {
+    "id": "product-002",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  },
+  {
+    "id": "product-003",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  },
+  {
+    "id": "product-004",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  },
+  {
+    "id": "product-005",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  },
+  {
+    "id": "product-006",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  },
+  {
+    "id": "product-007",
+    "store": "amazon",
+    "marketplaceProductId": "",
+    "currentPrice": null,
+    "originalPrice": null,
+    "discount": null,
+    "lastChecked": "",
+    "status": "pending"
+  }
+]
 }
