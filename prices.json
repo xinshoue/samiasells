@@ -1,0 +1,32 @@
+
+{
+  "lastUpdated": "",
+  "stores": {
+    "amazon": {
+      "enabled": false,
+      "currency": "INR",
+      "lastChecked": ""
+    },
+    "flipkart": {
+      "enabled": false,
+      "currency": "INR",
+      "lastChecked": ""
+    },
+    "myntra": {
+      "enabled": false,
+      "currency": "INR",
+      "lastChecked": ""
+    }
+  },
+  "products": [
+    {
+      "id": "product-001",
+      "store": "amazon",
+      "currentPrice": null,
+      "originalPrice": null,
+      "discount": null,
+      "lastChecked": "",
+      "status": "pending"
+    }
+  ]
+}
