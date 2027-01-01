@@ -14,7 +14,9 @@ async function loadProducts() {
     if (!response.ok) throw new Error("Could not load products");
 
     const products = await response.json();
-    const activeProducts = products.filter(p => p.active === true);
+    const activeProducts = products.filter(
+  p => p.active === true && p.featured === true
+);
 
     // Filter controls
     const toolbar = document.createElement("div");
