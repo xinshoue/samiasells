@@ -1,0 +1,784 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse products, stores, categories and interesting finds at SamiaSells.">
+  <title>Browse Products - SamiaSells</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #0053E6;
+      --dark: #172033;
+      --light: #F3F6FC;
+      --border: #E5EAF2;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--light);
+      border: 0;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 20px;
+    }
+
+    .page-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 22px;
+    }
+
+    .browse-header {
+      margin-bottom: 30px;
+    }
+
+    .browse-header h1 {
+      font-size: 34px;
+      letter-spacing: -1px;
+    }
+
+    .browse-header p {
+      color: #70798a;
+      margin-top: 5px;
+    }
+
+    #total-count {
+      color: var(--blue);
+      font-weight: bold;
+    }
+
+    .browse-nav {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .browse-tab {
+      flex-shrink: 0;
+      padding: 10px 17px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--dark);
+    }
+
+    .browse-tab.active,
+    .browse-tab:hover {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+    }
+
+    .mobile-select {
+      display: none;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .browse-sections {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .browse-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .browse-section h2 {
+      font-size: 14px;
+      padding: 15px;
+      background: var(--light);
+      letter-spacing: .5px;
+    }
+
+    .browse-list {
+      padding: 5px 15px;
+    }
+
+    .browse-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .browse-item:last-child {
+      border-bottom: 0;
+    }
+
+    .item-link {
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .item-link:hover {
+      color: var(--blue);
+    }
+
+    .item-count {
+      color: #70798a;
+      background: var(--light);
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .results-panel {
+      margin-top: 30px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .results-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .results-heading h2 {
+      font-size: 21px;
+    }
+
+    .clear-btn {
+      border: 0;
+      background: var(--light);
+      color: var(--blue);
+      padding: 9px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .product-image {
+      height: 180px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8490a3;
+      font-size: 13px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 15px;
+    }
+
+    .product-category {
+      font-size: 11px;
+      color: var(--blue);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .product h3 {
+      font-size: 15px;
+      margin: 7px 0;
+    }
+
+    .product p {
+      color: #70798a;
+      font-size: 13px;
+    }
+
+    .product-store {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .product-store img {
+      width: 23px;
+      height: 23px;
+      object-fit: contain;
+    }
+
+    .product-btn {
+      display: block;
+      margin-top: 14px;
+      padding: 10px;
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .empty-message {
+      padding: 25px;
+      text-align: center;
+      color: #70798a;
+      background: var(--light);
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 35px 22px;
+      background: var(--dark);
+      color: white;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .footer-content p {
+      color: #b9c2d2;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 62px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: white;
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .browse-sections {
+        grid-template-columns: 1fr;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .product-image {
+        height: 140px;
+      }
+
+      .product-info {
+        padding: 11px;
+      }
+
+      .product h3 {
+        font-size: 13px;
+      }
+
+      .page-container {
+        padding: 35px 16px;
+      }
+
+      .browse-header h1 {
+        font-size: 29px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">SamiaSells.</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="search.html">Search</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="page-container">
+
+  <div class="browse-header">
+    <h1>Browse</h1>
+    <p>Explore products, categories and stores.</p>
+    <p>Available products: <span id="total-count">0</span></p>
+  </div>
+
+  <div class="browse-nav" id="browseNav">
+    <button class="browse-tab active" data-type="All">All</button>
+    <button class="browse-tab" data-type="Categories">Categories</button>
+    <button class="browse-tab" data-type="Stores">Stores</button>
+    <button class="browse-tab" data-type="Tags">Tags</button>
+    <button class="browse-tab" data-type="Deals">Deals</button>
+    <button class="browse-tab" data-type="Featured">Featured</button>
+  </div>
+
+  <select class="mobile-select" id="mobileSelect">
+    <option value="All">All</option>
+    <option value="Categories">Categories</option>
+    <option value="Stores">Stores</option>
+    <option value="Tags">Tags</option>
+    <option value="Deals">Deals</option>
+    <option value="Featured">Featured</option>
+  </select>
+
+  <div class="browse-sections" id="browseSections"></div>
+
+  <section class="results-panel hidden" id="resultsPanel">
+    <div class="results-heading">
+      <h2 id="resultsTitle">Products</h2>
+      <button class="clear-btn" id="clearResults">Clear</button>
+    </div>
+
+    <div class="products" id="results"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-content">
+    <h2>SamiaSells.</h2>
+    <p>Find it. Love it. Buy it.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclosure.html">Affiliate Disclosure</a>
+    </div>
+
+    <p>As an Amazon Associate, we earn from qualifying purchases.</p>
+    <p>© 2027 SamiaSells. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const STORE_LOGOS = {
+  amazon: "assets/images/stores/amazon.png",
+  flipkart: "assets/images/stores/flipkart.png",
+  myntra: "assets/images/stores/myntra.png"
+};
+
+let allProducts = [];
+let currentType = "All";
+
+const sections = document.getElementById("browseSections");
+const resultsPanel = document.getElementById("resultsPanel");
+const results = document.getElementById("results");
+const resultsTitle = document.getElementById("resultsTitle");
+
+function groupItems(items, getValues) {
+  const counts = {};
+
+  items.forEach(product => {
+    getValues(product).forEach(value => {
+      if (value) {
+        counts[value] = (counts[value] || 0) + 1;
+      }
+    });
+  });
+
+  return Object.entries(counts).sort((a, b) =>
+    a[0].localeCompare(b[0])
+  );
+}
+
+function buildSection(title, entries, type, key) {
+  if (!entries.length) return;
+
+  const section = document.createElement("section");
+  section.className = "browse-section";
+
+  const heading = document.createElement("h2");
+  heading.textContent = title;
+  section.appendChild(heading);
+
+  const list = document.createElement("div");
+  list.className = "browse-list";
+
+  entries.forEach(([name, count]) => {
+    const item = document.createElement("div");
+    item.className = "browse-item";
+
+    const button = document.createElement("button");
+    button.className = "item-link";
+    button.textContent = name;
+
+    button.addEventListener("click", () => {
+      showResults(type, key, name);
+    });
+
+    const countEl = document.createElement("span");
+    countEl.className = "item-count";
+    countEl.textContent = count;
+
+    item.append(button, countEl);
+    list.appendChild(item);
+  });
+
+  section.appendChild(list);
+  sections.appendChild(section);
+}
+
+function renderBrowse() {
+  sections.innerHTML = "";
+  resultsPanel.classList.add("hidden");
+
+  const products = allProducts;
+
+  document.getElementById("total-count").textContent =
+    products.length;
+
+  if (currentType === "All" || currentType === "Categories") {
+    buildSection(
+      "BY CATEGORY",
+      groupItems(products, p => p.categories || []),
+      "category",
+      "categories"
+    );
+  }
+
+  if (currentType === "All" || currentType === "Stores") {
+    buildSection(
+      "BY STORE",
+      groupItems(products, p => [p.store || "Other"]),
+      "store",
+      "store"
+    );
+  }
+
+  if (currentType === "All" || currentType === "Tags") {
+    buildSection(
+      "BY TAG",
+      groupItems(products, p => p.tags || []),
+      "tag",
+      "tags"
+    );
+  }
+
+  if (currentType === "All" || currentType === "Deals") {
+    buildSection(
+      "DEALS",
+      groupItems(products.filter(p => p.deal === true), () => ["Deals"]),
+      "flag",
+      "deal"
+    );
+  }
+
+  if (currentType === "All" || currentType === "Featured") {
+    buildSection(
+      "FEATURED PRODUCTS",
+      groupItems(products.filter(p => p.featured === true), () => ["Featured"]),
+      "flag",
+      "featured"
+    );
+  }
+
+  if (!sections.children.length) {
+    sections.innerHTML =
+      '<div class="empty-message">No products available in this section yet.</div>';
+  }
+}
+
+function createProductCard(product) {
+  const card = document.createElement("article");
+  card.className = "product";
+
+  const imageBox = document.createElement("div");
+  imageBox.className = "product-image";
+
+  if (product.image) {
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = product.name;
+    image.loading = "lazy";
+    imageBox.appendChild(image);
+  } else {
+    imageBox.textContent = "Product image";
+  }
+
+  const info = document.createElement("div");
+  info.className = "product-info";
+
+  if (product.deal === true) {
+    const badge = document.createElement("strong");
+    badge.textContent = "DEAL";
+    badge.style.color = "#18743B";
+    badge.style.fontSize = "12px";
+    info.appendChild(badge);
+  }
+
+  const category = document.createElement("span");
+  category.className = "product-category";
+  category.textContent = (product.categories || []).join(" • ");
+
+  const name = document.createElement("h3");
+  name.textContent = product.name;
+
+  const description = document.createElement("p");
+  description.textContent = product.description || "";
+
+  info.append(category, name, description);
+
+  const store = (product.store || "Other").trim();
+  const storeBox = document.createElement("div");
+  storeBox.className = "product-store";
+
+  const logoPath = STORE_LOGOS[store.toLowerCase()];
+
+  if (logoPath) {
+    const logo = document.createElement("img");
+    logo.src = logoPath;
+    logo.alt = store + " logo";
+    logo.onerror = () => logo.remove();
+    storeBox.appendChild(logo);
+  }
+
+  storeBox.appendChild(document.createTextNode(store));
+  info.appendChild(storeBox);
+
+  if (product.price) {
+    const price = document.createElement("p");
+    price.textContent = "Price: " + product.price;
+    info.appendChild(price);
+  }
+
+  if (product.affiliateLink) {
+    const link = document.createElement("a");
+    link.className = "product-btn";
+    link.href = product.affiliateLink;
+    link.target = "_blank";
+    link.rel = "nofollow sponsored noopener";
+    link.textContent = "Buy Now";
+    info.appendChild(link);
+  }
+
+  card.append(imageBox, info);
+  return card;
+}
+
+function showResults(type, key, value) {
+  let filtered = allProducts;
+
+  if (type === "category") {
+    filtered = filtered.filter(p =>
+      (p.categories || []).includes(value)
+    );
+  }
+
+  if (type === "store") {
+    filtered = filtered.filter(p =>
+      (p.store || "Other").toLowerCase() === value.toLowerCase()
+    );
+  }
+
+  if (type === "tag") {
+    filtered = filtered.filter(p =>
+      (p.tags || []).includes(value)
+    );
+  }
+
+  if (type === "flag" && key === "deal") {
+    filtered = filtered.filter(p => p.deal === true);
+  }
+
+  if (type === "flag" && key === "featured") {
+    filtered = filtered.filter(p => p.featured === true);
+  }
+
+  results.innerHTML = "";
+  resultsTitle.textContent = value + " (" + filtered.length + ")";
+
+  if (!filtered.length) {
+    results.innerHTML =
+      '<div class="empty-message">No products found.</div>';
+  } else {
+    filtered.forEach(product => {
+      results.appendChild(createProductCard(product));
+    });
+  }
+
+  resultsPanel.classList.remove("hidden");
+  resultsPanel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+document.querySelectorAll(".browse-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".browse-tab").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    tab.classList.add("active");
+    currentType = tab.dataset.type;
+    document.getElementById("mobileSelect").value = currentType;
+    renderBrowse();
+  });
+});
+
+document.getElementById("mobileSelect").addEventListener("change", e => {
+  currentType = e.target.value;
+
+  document.querySelectorAll(".browse-tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.type === currentType);
+  });
+
+  renderBrowse();
+});
+
+document.getElementById("clearResults").addEventListener("click", () => {
+  resultsPanel.classList.add("hidden");
+});
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("active");
+});
+
+async function loadProducts() {
+  try {
+    const response = await fetch("products.json");
+
+    if (!response.ok) {
+      throw new Error("Unable to load products");
+    }
+
+    const products = await response.json();
+
+    allProducts = products.filter(p => p.active === true);
+
+    renderBrowse();
+
+  } catch (error) {
+    console.error(error);
+    sections.innerHTML =
+      '<div class="empty-message">Unable to load products. Please try again later.</div>';
+  }
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
