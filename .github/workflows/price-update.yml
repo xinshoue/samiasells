@@ -1,0 +1,35 @@
+
+name: SamiaSells Price Checker
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "30 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository files
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run price checker
+        run: node price-checker/checker.js
+
+      - name: Save price updates
+        run: |
+          git config user.name "SamiaSells Price Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git diff --cached --quiet || git commit -m "Update product prices"
+          git push
