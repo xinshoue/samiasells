@@ -30,11 +30,51 @@ async function loadProducts() {
   try {
     const response = await fetch("./products.json");
 
-    if (!response.ok) {
-      throw new Error("Could not load products");
-    }
+if (!response.ok) {
+  throw new Error("Could not load products");
+}
 
-    const products = await response.json();
+let products = await response.json();
+
+// Load the separate price database
+try {
+  const priceResponse = await fetch("./prices.json");
+
+  if (priceResponse.ok) {
+    const priceData = await priceResponse.json();
+
+    const priceMap = new Map(
+      (priceData.products || []).map(item => [
+        item.id,
+        item
+      ])
+    );
+
+    products = products.map(product => {
+      const updatedPrice = priceMap.get(product.id);
+
+      // Only use successfully verified prices
+      if (
+        updatedPrice &&
+        updatedPrice.status === "verified" &&
+        Number(updatedPrice.currentPrice) > 0
+      ) {
+        return {
+          ...product,
+          price: "₹" + Number(updatedPrice.currentPrice).toLocaleString("en-IN"),
+          originalPrice:
+            Number(updatedPrice.originalPrice) > 0
+              ? "₹" + Number(updatedPrice.originalPrice).toLocaleString("en-IN")
+              : product.originalPrice
+        };
+      }
+
+      return product;
+    });
+  }
+} catch (priceError) {
+  console.warn("Price database unavailable:", priceError);
+}
 
     const activeProducts = products.filter(
       product => product.active === true
