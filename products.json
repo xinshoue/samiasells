@@ -19,7 +19,7 @@
       "rechargeable"
     ],
     "featured": true,
-    "deal": false,
+    "deal": true,
     "dealExpiry": "",
     "active": true
   }
