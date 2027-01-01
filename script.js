@@ -5,17 +5,16 @@ const STORE_LOGOS = {
   myntra: "./assets/images/stores/myntra.png"
 };
 
-// Convert prices such as ₹2,533.47 into numbers.
 function parsePrice(value) {
   if (!value) return 0;
 
-  const cleaned = String(value).replace(/[^\d.]/g, "");
-  const number = Number(cleaned);
+  const number = Number(
+    String(value).replace(/[^\d.]/g, "")
+  );
 
   return Number.isFinite(number) ? number : 0;
 }
 
-// Format savings in Indian currency.
 function formatSavings(amount) {
   return "₹" + amount.toLocaleString("en-IN", {
     maximumFractionDigits: 2
@@ -54,22 +53,9 @@ async function loadProducts() {
       const card = document.createElement("article");
       card.className = "product";
 
-      card.style.background = "#FFFFFF";
-      card.style.border = "1px solid #E5EAF2";
-      card.style.borderRadius = "14px";
-      card.style.overflow = "hidden";
-      card.style.height = "100%";
-
-      // Product image
+      // IMAGE
       const imageBox = document.createElement("div");
       imageBox.className = "product-image";
-
-      imageBox.style.background = "#F3F6FC";
-      imageBox.style.height = "190px";
-      imageBox.style.display = "flex";
-      imageBox.style.alignItems = "center";
-      imageBox.style.justifyContent = "center";
-      imageBox.style.padding = "12px";
 
       if (product.image) {
         const img = document.createElement("img");
@@ -77,10 +63,6 @@ async function loadProducts() {
         img.src = product.image;
         img.alt = product.name || "Product image";
         img.loading = "lazy";
-
-        img.style.width = "100%";
-        img.style.height = "100%";
-        img.style.objectFit = "contain";
 
         img.onerror = () => {
           img.remove();
@@ -90,34 +72,23 @@ async function loadProducts() {
         imageBox.appendChild(img);
       } else {
         imageBox.textContent = "Product image coming soon";
-        imageBox.style.color = "#8993A5";
-        imageBox.style.fontSize = "13px";
       }
 
-      // Product information
+      // INFORMATION
       const info = document.createElement("div");
       info.className = "product-info";
 
-      info.style.padding = "16px";
-
-      // Deal badge
+      // DEAL BADGE
       if (product.deal === true) {
         const deal = document.createElement("span");
 
+        deal.className = "product-deal";
         deal.textContent = "DEAL";
-        deal.style.display = "inline-block";
-        deal.style.background = "#E8F7ED";
-        deal.style.color = "#18743B";
-        deal.style.padding = "5px 10px";
-        deal.style.borderRadius = "5px";
-        deal.style.fontSize = "11px";
-        deal.style.fontWeight = "700";
-        deal.style.marginBottom = "10px";
 
         info.appendChild(deal);
       }
 
-      // Category
+      // CATEGORY
       const category = document.createElement("span");
 
       category.className = "product-category";
@@ -126,43 +97,23 @@ async function loadProducts() {
         .map(item => String(item).replace(/-/g, " "))
         .join(" • ");
 
-      category.style.display = "block";
-      category.style.color = "#687386";
-      category.style.fontSize = "12px";
-      category.style.marginBottom = "7px";
-      category.style.textTransform = "capitalize";
-
-      // Product name
+      // NAME
       const name = document.createElement("h3");
 
       name.textContent = product.name || "Unnamed product";
-      name.style.color = "#172033";
-      name.style.fontSize = "16px";
-      name.style.lineHeight = "1.4";
-      name.style.margin = "0 0 8px";
 
-      // Description
+      // DESCRIPTION
       const description = document.createElement("p");
 
       description.textContent = product.description || "";
-      description.style.color = "#687386";
-      description.style.fontSize = "13px";
-      description.style.lineHeight = "1.5";
-      description.style.margin = "0";
 
       info.append(category, name, description);
 
-      // Store logo and name
+      // STORE
       const store = (product.store || "Other").trim();
 
       const storeBox = document.createElement("div");
-
       storeBox.className = "product-store";
-
-      storeBox.style.display = "flex";
-      storeBox.style.alignItems = "center";
-      storeBox.style.gap = "7px";
-      storeBox.style.marginTop = "14px";
 
       const logoPath = STORE_LOGOS[store.toLowerCase()];
 
@@ -171,11 +122,6 @@ async function loadProducts() {
 
         logo.src = logoPath;
         logo.alt = store + " logo";
-
-        logo.style.width = "24px";
-        logo.style.height = "24px";
-        logo.style.objectFit = "contain";
-
         logo.onerror = () => logo.remove();
 
         storeBox.appendChild(logo);
@@ -184,22 +130,18 @@ async function loadProducts() {
       const storeName = document.createElement("span");
 
       storeName.textContent = store;
-      storeName.style.fontSize = "13px";
-      storeName.style.color = "#687386";
 
       storeBox.appendChild(storeName);
       info.appendChild(storeBox);
 
-      // PRICE AND DISCOUNT
+      // PRICE
       const currentPrice = parsePrice(product.price);
       const originalPrice = parsePrice(product.originalPrice);
 
       if (product.price) {
         const priceBox = document.createElement("div");
+        priceBox.className = "product-price";
 
-        priceBox.style.marginTop = "14px";
-
-        // Show discount only when both prices are valid.
         if (
           currentPrice > 0 &&
           originalPrice > currentPrice
@@ -211,42 +153,21 @@ async function loadProducts() {
           const savings = originalPrice - currentPrice;
 
           const oldPrice = document.createElement("span");
-
+          oldPrice.className = "product-old-price";
           oldPrice.textContent = product.originalPrice;
-          oldPrice.style.textDecoration = "line-through";
-          oldPrice.style.color = "#8993A5";
-          oldPrice.style.fontSize = "13px";
-          oldPrice.style.marginRight = "9px";
 
           const newPrice = document.createElement("strong");
-
+          newPrice.className = "product-new-price";
           newPrice.textContent = product.price;
-          newPrice.style.color = "#00804A";
-          newPrice.style.fontSize = "21px";
-          newPrice.style.display = "block";
-          newPrice.style.marginTop = "5px";
 
           const discountLabel = document.createElement("span");
-
+          discountLabel.className = "product-discount";
           discountLabel.textContent = discount + "% OFF";
-          discountLabel.style.display = "inline-block";
-          discountLabel.style.background = "#E8F7ED";
-          discountLabel.style.color = "#18743B";
-          discountLabel.style.padding = "5px 8px";
-          discountLabel.style.borderRadius = "5px";
-          discountLabel.style.fontSize = "12px";
-          discountLabel.style.fontWeight = "700";
-          discountLabel.style.marginTop = "8px";
 
           const savingText = document.createElement("p");
-
+          savingText.className = "product-saving";
           savingText.textContent =
             "You save " + formatSavings(savings);
-
-          savingText.style.color = "#18743B";
-          savingText.style.fontSize = "13px";
-          savingText.style.fontWeight = "600";
-          savingText.style.margin = "7px 0 0";
 
           priceBox.append(
             oldPrice,
@@ -257,9 +178,8 @@ async function loadProducts() {
         } else {
           const newPrice = document.createElement("strong");
 
+          newPrice.className = "product-new-price";
           newPrice.textContent = product.price;
-          newPrice.style.fontSize = "21px";
-          newPrice.style.color = "#00804A";
 
           priceBox.appendChild(newPrice);
         }
@@ -267,7 +187,7 @@ async function loadProducts() {
         info.appendChild(priceBox);
       }
 
-      // BUY NOW BUTTON
+      // BUY NOW
       if (product.affiliateLink) {
         const link = document.createElement("a");
 
@@ -277,17 +197,6 @@ async function loadProducts() {
         link.rel = "nofollow sponsored noopener";
         link.textContent = "Buy Now";
 
-        link.style.display = "block";
-        link.style.textAlign = "center";
-        link.style.background = "#0053E6";
-        link.style.color = "#FFFFFF";
-        link.style.padding = "11px 14px";
-        link.style.borderRadius = "8px";
-        link.style.textDecoration = "none";
-        link.style.fontWeight = "600";
-        link.style.fontSize = "14px";
-        link.style.marginTop = "16px";
-
         info.appendChild(link);
       }
 
@@ -296,29 +205,20 @@ async function loadProducts() {
       return card;
     }
 
-    // FEATURED PRODUCTS FILTERS
+    // FEATURED PRODUCT FILTERS
 
-    // Remove an old toolbar if the function runs again.
-    const oldToolbar = container.parentNode.querySelector(
+    const existingToolbar = container.parentNode.querySelector(
       ":scope > .product-filters"
     );
 
-    if (oldToolbar) {
-      oldToolbar.remove();
+    if (existingToolbar) {
+      existingToolbar.remove();
     }
 
     const toolbar = document.createElement("div");
-
     toolbar.className = "product-filters";
 
-    toolbar.style.display = "flex";
-    toolbar.style.flexWrap = "wrap";
-    toolbar.style.gap = "10px";
-    toolbar.style.marginBottom = "20px";
-
-    // Store filter
     const storeFilter = document.createElement("select");
-
     storeFilter.setAttribute("aria-label", "Filter by store");
 
     [
@@ -335,9 +235,7 @@ async function loadProducts() {
       storeFilter.appendChild(option);
     });
 
-    // Deal filter
     const dealFilter = document.createElement("select");
-
     dealFilter.setAttribute("aria-label", "Filter by deal");
 
     [
@@ -352,20 +250,11 @@ async function loadProducts() {
       dealFilter.appendChild(option);
     });
 
-    [storeFilter, dealFilter].forEach(select => {
-      select.style.padding = "10px 12px";
-      select.style.border = "1px solid #E5EAF2";
-      select.style.borderRadius = "8px";
-      select.style.background = "#FFFFFF";
-      select.style.color = "#172033";
-      select.style.fontSize = "14px";
-    });
-
     toolbar.append(storeFilter, dealFilter);
 
     container.parentNode.insertBefore(toolbar, container);
 
-    // Render featured products
+    // RENDER FEATURED PRODUCTS
     function renderFeaturedProducts() {
       const selectedStore = storeFilter.value;
       const selectedDeal = dealFilter.value;
