@@ -4,9 +4,6 @@ name: SamiaSells Price Checker
 on:
   workflow_dispatch:
 
-  schedule:
-    - cron: "30 3 * * *"
-
 permissions:
   contents: write
 
