@@ -7,20 +7,134 @@ const STORE_LOGOS = {
 
 async function loadProducts() {
   const container = document.querySelector("#products .products");
+  const dealContainer = document.getElementById("dealProducts");
+
   if (!container) return;
 
   try {
     const response = await fetch("./products.json");
-    if (!response.ok) throw new Error("Could not load products");
+
+    if (!response.ok) {
+      throw new Error("Could not load products");
+    }
 
     const products = await response.json();
-    const activeProducts = products.filter(
-  p => p.active === true && p.featured === true
-);
 
-    // Filter controls
+    const activeProducts = products.filter(
+      product => product.active === true
+    );
+
+    const featuredProducts = activeProducts.filter(
+      product => product.featured === true
+    );
+
+    const dealProducts = activeProducts.filter(
+      product => product.deal === true
+    );
+
+    // Create product card
+    function createProductCard(product) {
+      const card = document.createElement("article");
+      card.className = "product";
+
+      const imageBox = document.createElement("div");
+      imageBox.className = "product-image";
+
+      if (product.image) {
+        const img = document.createElement("img");
+        img.src = product.image;
+        img.alt = product.name;
+        img.loading = "lazy";
+        imageBox.appendChild(img);
+      } else {
+        imageBox.textContent = "Product image";
+      }
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+
+      if (product.deal === true) {
+        const deal = document.createElement("span");
+        deal.textContent = "DEAL";
+        deal.style.display = "inline-block";
+        deal.style.background = "#E8F7ED";
+        deal.style.color = "#18743B";
+        deal.style.padding = "4px 9px";
+        deal.style.borderRadius = "5px";
+        deal.style.fontSize = "12px";
+        deal.style.fontWeight = "bold";
+        info.appendChild(deal);
+      }
+
+      const category = document.createElement("span");
+      category.className = "product-category";
+      category.textContent = (product.categories || []).join(" • ");
+
+      const name = document.createElement("h3");
+      name.textContent = product.name;
+
+      const description = document.createElement("p");
+      description.textContent = product.description || "";
+
+      info.append(category, name, description);
+
+      // Store logo and name
+      const store = (product.store || "Other").trim();
+
+      const storeBox = document.createElement("div");
+      storeBox.className = "product-store";
+      storeBox.style.display = "flex";
+      storeBox.style.alignItems = "center";
+      storeBox.style.gap = "7px";
+      storeBox.style.marginTop = "10px";
+
+      const logoPath = STORE_LOGOS[store.toLowerCase()];
+
+      if (logoPath) {
+        const logo = document.createElement("img");
+        logo.src = logoPath;
+        logo.alt = store + " logo";
+        logo.style.width = "24px";
+        logo.style.height = "24px";
+        logo.style.objectFit = "contain";
+        logo.onerror = () => logo.remove();
+        storeBox.appendChild(logo);
+      }
+
+      const storeName = document.createElement("span");
+      storeName.textContent = store;
+      storeName.style.fontSize = "13px";
+
+      storeBox.appendChild(storeName);
+      info.appendChild(storeBox);
+
+      // Price
+      if (product.price) {
+        const price = document.createElement("p");
+        price.textContent = "Price: " + product.price;
+        info.appendChild(price);
+      }
+
+      // Affiliate button
+      if (product.affiliateLink) {
+        const link = document.createElement("a");
+        link.className = "product-btn";
+        link.href = product.affiliateLink;
+        link.target = "_blank";
+        link.rel = "nofollow sponsored noopener";
+        link.textContent = "Buy Now";
+        info.appendChild(link);
+      }
+
+      card.append(imageBox, info);
+
+      return card;
+    }
+
+    // FEATURED PRODUCTS
     const toolbar = document.createElement("div");
     toolbar.className = "product-filters";
+
     toolbar.style.display = "flex";
     toolbar.style.flexWrap = "wrap";
     toolbar.style.gap = "10px";
@@ -65,11 +179,11 @@ async function loadProducts() {
     toolbar.append(storeFilter, dealFilter);
     container.parentNode.insertBefore(toolbar, container);
 
-    function renderProducts() {
+    function renderFeaturedProducts() {
       const selectedStore = storeFilter.value;
       const selectedDeal = dealFilter.value;
 
-      const filtered = activeProducts.filter(product => {
+      const filtered = featuredProducts.filter(product => {
         const matchesStore =
           selectedStore === "all" ||
           (product.store || "").toLowerCase() === selectedStore;
@@ -89,106 +203,36 @@ async function loadProducts() {
       }
 
       filtered.forEach(product => {
-        const card = document.createElement("article");
-        card.className = "product";
-
-        const imageBox = document.createElement("div");
-        imageBox.className = "product-image";
-
-        if (product.image) {
-          const img = document.createElement("img");
-          img.src = product.image;
-          img.alt = product.name;
-          img.loading = "lazy";
-          imageBox.appendChild(img);
-        } else {
-          imageBox.textContent = "Product image";
-        }
-
-        const info = document.createElement("div");
-        info.className = "product-info";
-
-        if (product.deal === true) {
-          const deal = document.createElement("span");
-          deal.textContent = "DEAL";
-          deal.style.display = "inline-block";
-          deal.style.background = "#E8F7ED";
-          deal.style.color = "#18743B";
-          deal.style.padding = "4px 9px";
-          deal.style.borderRadius = "5px";
-          deal.style.fontSize = "12px";
-          deal.style.fontWeight = "bold";
-          info.appendChild(deal);
-        }
-
-        const category = document.createElement("span");
-        category.className = "product-category";
-        category.textContent = (product.categories || []).join(" • ");
-
-        const name = document.createElement("h3");
-        name.textContent = product.name;
-
-        const description = document.createElement("p");
-        description.textContent = product.description || "";
-
-        info.append(category, name, description);
-
-        const store = (product.store || "Other").trim();
-        const storeBox = document.createElement("div");
-        storeBox.className = "product-store";
-        storeBox.style.display = "flex";
-        storeBox.style.alignItems = "center";
-        storeBox.style.gap = "7px";
-        storeBox.style.marginTop = "10px";
-
-        const logoPath = STORE_LOGOS[store.toLowerCase()];
-
-        if (logoPath) {
-          const logo = document.createElement("img");
-          logo.src = logoPath;
-          logo.alt = store + " logo";
-          logo.style.width = "24px";
-          logo.style.height = "24px";
-          logo.style.objectFit = "contain";
-          logo.onerror = () => logo.remove();
-          storeBox.appendChild(logo);
-        }
-
-        const storeName = document.createElement("span");
-        storeName.textContent = store;
-        storeName.style.fontSize = "13px";
-        storeBox.appendChild(storeName);
-        info.appendChild(storeBox);
-
-        if (product.price) {
-          const price = document.createElement("p");
-          price.textContent = "Price: " + product.price;
-          info.appendChild(price);
-        }
-
-        if (product.affiliateLink) {
-          const link = document.createElement("a");
-          link.className = "product-btn";
-          link.href = product.affiliateLink;
-          link.target = "_blank";
-          link.rel = "nofollow sponsored noopener";
-          link.textContent = "Buy Now";
-          info.appendChild(link);
-        }
-
-        card.append(imageBox, info);
-        container.appendChild(card);
+        container.appendChild(createProductCard(product));
       });
     }
 
-    storeFilter.addEventListener("change", renderProducts);
-    dealFilter.addEventListener("change", renderProducts);
+    storeFilter.addEventListener("change", renderFeaturedProducts);
+    dealFilter.addEventListener("change", renderFeaturedProducts);
 
-    renderProducts();
+    renderFeaturedProducts();
+
+    // DEALS SECTION
+    if (dealContainer) {
+      dealContainer.innerHTML = "";
+
+      if (dealProducts.length === 0) {
+        dealContainer.textContent = "No deals available right now. Check back soon!";
+      } else {
+        dealProducts.forEach(product => {
+          dealContainer.appendChild(createProductCard(product));
+        });
+      }
+    }
 
   } catch (error) {
     console.error(error);
+
     container.textContent = "Unable to load products.";
+
+    if (dealContainer) {
+      dealContainer.textContent = "Unable to load deals.";
+    }
   }
 }
 
