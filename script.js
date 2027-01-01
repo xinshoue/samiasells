@@ -5,118 +5,184 @@ const STORE_LOGOS = {
   myntra: "./assets/images/stores/myntra.png"
 };
 
-function createStoreLabel(storeName) {
-  const store = (storeName || "Other").trim();
-  const storeBox = document.createElement("div");
-
-  storeBox.className = "product-store";
-  storeBox.style.display = "flex";
-  storeBox.style.alignItems = "center";
-  storeBox.style.gap = "7px";
-  storeBox.style.marginTop = "10px";
-
-  const logoPath = STORE_LOGOS[store.toLowerCase()];
-
-  if (logoPath) {
-    const logo = document.createElement("img");
-    logo.src = logoPath;
-    logo.alt = store + " logo";
-    logo.style.width = "24px";
-    logo.style.height = "24px";
-    logo.style.objectFit = "contain";
-
-    logo.onerror = () => logo.remove();
-
-    storeBox.appendChild(logo);
-  }
-
-  const label = document.createElement("span");
-  label.textContent = store;
-  label.style.fontSize = "13px";
-
-  storeBox.appendChild(label);
-
-  return storeBox;
-}
-
 async function loadProducts() {
   const container = document.querySelector("#products .products");
-
   if (!container) return;
 
   try {
     const response = await fetch("./products.json");
-
-    if (!response.ok) {
-      throw new Error("Could not load products");
-    }
+    if (!response.ok) throw new Error("Could not load products");
 
     const products = await response.json();
+    const activeProducts = products.filter(p => p.active === true);
 
-    const activeProducts = products.filter(
-      product => product.active === true
-    );
+    // Filter controls
+    const toolbar = document.createElement("div");
+    toolbar.className = "product-filters";
+    toolbar.style.display = "flex";
+    toolbar.style.flexWrap = "wrap";
+    toolbar.style.gap = "10px";
+    toolbar.style.marginBottom = "20px";
 
-    container.innerHTML = "";
+    const storeFilter = document.createElement("select");
+    storeFilter.setAttribute("aria-label", "Filter by store");
 
-    activeProducts.forEach(product => {
-      const card = document.createElement("article");
-      card.className = "product";
-
-      const imageBox = document.createElement("div");
-      imageBox.className = "product-image";
-
-      if (product.image) {
-        const img = document.createElement("img");
-        img.src = product.image;
-        img.alt = product.name;
-        img.loading = "lazy";
-        imageBox.appendChild(img);
-      } else {
-        imageBox.textContent = "Product image";
-      }
-
-      const info = document.createElement("div");
-      info.className = "product-info";
-
-      const category = document.createElement("span");
-      category.className = "product-category";
-      category.textContent = (product.categories || []).join(" • ");
-
-      const name = document.createElement("h3");
-      name.textContent = product.name;
-
-      const description = document.createElement("p");
-      description.textContent = product.description || "";
-
-      info.append(category, name, description);
-
-      // Store logo and name
-      info.appendChild(createStoreLabel(product.store));
-
-      if (product.price) {
-        const price = document.createElement("p");
-        price.textContent = "Price: " + product.price;
-        info.appendChild(price);
-      }
-
-      if (product.affiliateLink) {
-        const link = document.createElement("a");
-        link.className = "product-btn";
-        link.href = product.affiliateLink;
-        link.target = "_blank";
-        link.rel = "nofollow sponsored noopener";
-        link.textContent = "Buy Now";
-        info.appendChild(link);
-      }
-
-      card.append(imageBox, info);
-      container.appendChild(card);
+    [
+      ["all", "All stores"],
+      ["amazon", "Amazon"],
+      ["flipkart", "Flipkart"],
+      ["myntra", "Myntra"]
+    ].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      storeFilter.appendChild(option);
     });
 
-    if (activeProducts.length === 0) {
-      container.textContent = "Products coming soon!";
+    const dealFilter = document.createElement("select");
+    dealFilter.setAttribute("aria-label", "Filter by deal");
+
+    [
+      ["all", "All products"],
+      ["deals", "Deals only"]
+    ].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      dealFilter.appendChild(option);
+    });
+
+    [storeFilter, dealFilter].forEach(select => {
+      select.style.padding = "10px";
+      select.style.border = "1px solid #E5EAF2";
+      select.style.borderRadius = "8px";
+      select.style.background = "#FFFFFF";
+      select.style.color = "#172033";
+    });
+
+    toolbar.append(storeFilter, dealFilter);
+    container.parentNode.insertBefore(toolbar, container);
+
+    function renderProducts() {
+      const selectedStore = storeFilter.value;
+      const selectedDeal = dealFilter.value;
+
+      const filtered = activeProducts.filter(product => {
+        const matchesStore =
+          selectedStore === "all" ||
+          (product.store || "").toLowerCase() === selectedStore;
+
+        const matchesDeal =
+          selectedDeal === "all" ||
+          product.deal === true;
+
+        return matchesStore && matchesDeal;
+      });
+
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        container.textContent = "No products found.";
+        return;
+      }
+
+      filtered.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product";
+
+        const imageBox = document.createElement("div");
+        imageBox.className = "product-image";
+
+        if (product.image) {
+          const img = document.createElement("img");
+          img.src = product.image;
+          img.alt = product.name;
+          img.loading = "lazy";
+          imageBox.appendChild(img);
+        } else {
+          imageBox.textContent = "Product image";
+        }
+
+        const info = document.createElement("div");
+        info.className = "product-info";
+
+        if (product.deal === true) {
+          const deal = document.createElement("span");
+          deal.textContent = "DEAL";
+          deal.style.display = "inline-block";
+          deal.style.background = "#E8F7ED";
+          deal.style.color = "#18743B";
+          deal.style.padding = "4px 9px";
+          deal.style.borderRadius = "5px";
+          deal.style.fontSize = "12px";
+          deal.style.fontWeight = "bold";
+          info.appendChild(deal);
+        }
+
+        const category = document.createElement("span");
+        category.className = "product-category";
+        category.textContent = (product.categories || []).join(" • ");
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+
+        info.append(category, name, description);
+
+        const store = (product.store || "Other").trim();
+        const storeBox = document.createElement("div");
+        storeBox.className = "product-store";
+        storeBox.style.display = "flex";
+        storeBox.style.alignItems = "center";
+        storeBox.style.gap = "7px";
+        storeBox.style.marginTop = "10px";
+
+        const logoPath = STORE_LOGOS[store.toLowerCase()];
+
+        if (logoPath) {
+          const logo = document.createElement("img");
+          logo.src = logoPath;
+          logo.alt = store + " logo";
+          logo.style.width = "24px";
+          logo.style.height = "24px";
+          logo.style.objectFit = "contain";
+          logo.onerror = () => logo.remove();
+          storeBox.appendChild(logo);
+        }
+
+        const storeName = document.createElement("span");
+        storeName.textContent = store;
+        storeName.style.fontSize = "13px";
+        storeBox.appendChild(storeName);
+        info.appendChild(storeBox);
+
+        if (product.price) {
+          const price = document.createElement("p");
+          price.textContent = "Price: " + product.price;
+          info.appendChild(price);
+        }
+
+        if (product.affiliateLink) {
+          const link = document.createElement("a");
+          link.className = "product-btn";
+          link.href = product.affiliateLink;
+          link.target = "_blank";
+          link.rel = "nofollow sponsored noopener";
+          link.textContent = "Buy Now";
+          info.appendChild(link);
+        }
+
+        card.append(imageBox, info);
+        container.appendChild(card);
+      });
     }
+
+    storeFilter.addEventListener("change", renderProducts);
+    dealFilter.addEventListener("change", renderProducts);
+
+    renderProducts();
 
   } catch (error) {
     console.error(error);
