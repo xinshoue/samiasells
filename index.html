@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover useful products, interesting finds and deals worth checking out at SamiaSells.">
+  <title>SamiaSells - Find it. Love it. Buy it.</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #0053E6;
+      --dark: #172033;
+      --light: #F3F6FC;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      max-width: 1150px;
+      margin: auto;
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: var(--light);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 20px;
+    }
+
+    .hero {
+      background: var(--light);
+      padding: 65px 22px;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #dce8ff;
+      color: var(--blue);
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.15;
+      margin-bottom: 15px;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      color: #626b7b;
+      max-width: 520px;
+      margin: auto;
+      font-size: 16px;
+    }
+
+    .search-box {
+      display: flex;
+      max-width: 500px;
+      margin: 28px auto 0;
+      background: white;
+      padding: 6px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px #17203310;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .search-box button {
+      background: var(--blue);
+      color: white;
+      border: 0;
+      padding: 11px 20px;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 22px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      gap: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: 25px;
+      letter-spacing: -0.7px;
+    }
+
+    .section-heading a {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .category {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 25px 12px;
+      text-align: center;
+      transition: .2s;
+    }
+
+    .category:hover {
+      background: #e5edff;
+      transform: translateY(-3px);
+    }
+
+    .category .emoji {
+      font-size: 32px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .category h3 {
+      font-size: 14px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product {
+      border: 1px solid #e9edf3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      transition: .2s;
+    }
+
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px #17203312;
+    }
+
+    .product-image {
+      height: 190px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8490a3;
+      font-size: 13px;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-info {
+      padding: 16px;
+    }
+
+    .product-category {
+      font-size: 11px;
+      color: var(--blue);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .product h3 {
+      font-size: 15px;
+      margin: 7px 0;
+    }
+
+    .product p {
+      font-size: 13px;
+      color: #70798a;
+    }
+
+    .product-btn {
+      display: block;
+      background: var(--blue);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      border-radius: 7px;
+      margin-top: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .deal-banner {
+      background: var(--blue);
+      color: white;
+      border-radius: 15px;
+      padding: 35px;
+      text-align: center;
+    }
+
+    .deal-banner h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .deal-banner p {
+      font-size: 14px;
+      opacity: .9;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 22px;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .footer-content h2 {
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .footer-content p {
+      color: #b9c2d2;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      margin: 20px 0;
+    }
+
+    .copyright {
+      border-top: 1px solid #ffffff20;
+      padding-top: 18px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid #eee;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .categories {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .product-image {
+        height: 140px;
+      }
+
+      .product-info {
+        padding: 11px;
+      }
+
+      .product h3 {
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 48px 18px;
+      }
+
+      .container {
+        padding: 40px 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .products {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">SamiaSells.</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Popular Picks</a>
+      <a href="#deals">Deals</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">WELCOME TO SAMIASELLS</span>
+
+    <h1>Find it. <span>Love it.</span><br>Buy it.</h1>
+
+    <p>
+      Discover useful products, interesting finds
+      and deals worth checking out.
+    </p>
+
+    <form class="search-box" id="searchForm">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="What are you looking for?"
+        aria-label="Search products"
+      >
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<main>
+
+<section class="container" id="categories">
+  <div class="section-heading">
+    <h2>Explore Categories</h2>
+  </div>
+
+  <div class="categories">
+    <a href="pets/index.html" class="category">
+      <span class="emoji">🐾</span>
+      <h3>Pets</h3>
+    </a>
+
+    <a href="camping/index.html" class="category">
+      <span class="emoji">🏕️</span>
+      <h3>Camping</h3>
+    </a>
+
+    <a href="electronics/index.html" class="category">
+      <span class="emoji">🎧</span>
+      <h3>Electronics</h3>
+    </a>
+
+    <a href="home-kitchen/index.html" class="category">
+      <span class="emoji">🏠</span>
+      <h3>Home & Kitchen</h3>
+    </a>
+  </div>
+</section>
+
+<section class="container" id="products">
+  <div class="section-heading">
+    <h2>Popular Picks</h2>
+    <a href="#categories">Explore categories →</a>
+  </div>
+
+  <div class="products">
+
+    <article class="product">
+      <div class="product-image">Product image</div>
+      <div class="product-info">
+        <span class="product-category">Pets</span>
+        <h3>Discover useful pet products</h3>
+        <p>Explore products selected for pet owners.</p>
+        <a href="pets/index.html" class="product-btn">Explore Products</a>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">Product image</div>
+      <div class="product-info">
+        <span class="product-category">Camping</span>
+        <h3>Camping essentials</h3>
+        <p>Find useful gear for your next adventure.</p>
+        <a href="camping/index.html" class="product-btn">Explore Products</a>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">Product image</div>
+      <div class="product-info">
+        <span class="product-category">Electronics</span>
+        <h3>Everyday tech finds</h3>
+        <p>Discover gadgets and useful accessories.</p>
+        <a href="electronics/index.html" class="product-btn">Explore Products</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="container" id="deals">
+  <div class="deal-banner">
+    <h2>Deals worth checking out.</h2>
+    <p>Discover interesting offers and shopping finds.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-content">
+    <h2>SamiaSells.</h2>
+    <p>Find it. Love it. Buy it.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="disclosure.html">Affiliate Disclosure</a>
+    </div>
+
+    <p>
+      As an Amazon Associate, we may earn from qualifying purchases.
+    </p>
+
+    <p class="copyright">
+      © 2027 SamiaSells. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+    });
+  });
+
+  document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const query = document.getElementById("searchInput").value.trim();
+
+    if (query) {
+      window.location.href = "search.html?q=" + encodeURIComponent(query);
+    }
+  });
+</script>
+
+</body>
+</html>
