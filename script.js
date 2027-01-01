@@ -109,11 +109,72 @@ async function loadProducts() {
       info.appendChild(storeBox);
 
       // Price
-      if (product.price) {
-        const price = document.createElement("p");
-        price.textContent = "Price: " + product.price;
-        info.appendChild(price);
-      }
+      
+const currentPrice = Number(
+  String(product.price || "").replace(/[^\d.]/g, "")
+);
+
+const originalPrice = Number(
+  String(product.originalPrice || "").replace(/[^\d.]/g, "")
+);
+
+if (product.price) {
+  const priceBox = document.createElement("div");
+
+  priceBox.style.marginTop = "12px";
+
+  if (originalPrice > currentPrice && currentPrice > 0) {
+    const discount = Math.round(
+      ((originalPrice - currentPrice) / originalPrice) * 100
+    );
+
+    const savings = originalPrice - currentPrice;
+
+    const oldPrice = document.createElement("span");
+    oldPrice.textContent = product.originalPrice;
+    oldPrice.style.textDecoration = "line-through";
+    oldPrice.style.color = "#777";
+    oldPrice.style.marginRight = "9px";
+
+    const newPrice = document.createElement("strong");
+    newPrice.textContent = product.price;
+    newPrice.style.color = "#00804A";
+    newPrice.style.fontSize = "21px";
+
+    const discountLabel = document.createElement("span");
+    discountLabel.textContent = discount + "% OFF";
+    discountLabel.style.display = "inline-block";
+    discountLabel.style.background = "#E8F7ED";
+    discountLabel.style.color = "#18743B";
+    discountLabel.style.padding = "5px 8px";
+    discountLabel.style.borderRadius = "5px";
+    discountLabel.style.fontSize = "12px";
+    discountLabel.style.fontWeight = "bold";
+    discountLabel.style.marginTop = "8px";
+
+    const savingText = document.createElement("p");
+    savingText.textContent =
+      "You save ₹" + savings.toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+      });
+
+    savingText.style.color = "#18743B";
+    savingText.style.fontSize = "13px";
+    savingText.style.fontWeight = "600";
+
+    priceBox.append(oldPrice, newPrice, discountLabel, savingText);
+  } else {
+    const newPrice = document.createElement("strong");
+    newPrice.textContent = product.price;
+    newPrice.style.fontSize = "21px";
+    newPrice.style.color = "#00804A";
+
+    priceBox.appendChild(newPrice);
+  }
+
+  info.appendChild(priceBox);
+}
+
 
       // Affiliate button
       if (product.affiliateLink) {
