@@ -8,38 +8,52 @@ const initialQuery = params.get("q") || "";
 
 searchInput.value = initialQuery;
 
-// No-results styling
+// New no-results design
 const style = document.createElement("style");
+
 style.textContent = `
   .no-results {
     grid-column: 1 / -1;
-    text-align: center;
-    background: #172033;
-    color: white;
-    border-radius: 14px;
-    padding: 35px 20px;
-    max-width: 550px;
     width: 100%;
+    max-width: 520px;
+    margin: 35px auto;
+    padding: 38px 25px;
     box-sizing: border-box;
-    margin: 20px auto;
+    background: #F3F6FC;
+    border: 1px solid #E5EBF5;
+    border-radius: 18px;
+    text-align: center;
+    color: #172033;
   }
 
-  .no-results img {
-    width: 190px;
-    max-width: 70%;
-    height: 180px;
-    object-fit: contain;
-    margin: 15px auto;
+  .no-results .search-illustration {
+    width: 76px;
+    height: 76px;
+    background: #E4EDFF;
+    color: #0053E6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+  }
+
+  .no-results .search-illustration svg {
+    width: 38px;
+    height: 38px;
   }
 
   .no-results h2 {
     font-size: 25px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
   }
 
   .no-results p {
-    color: #b9c5d8;
-    line-height: 1.6;
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 8px;
   }
 
   .no-results a {
@@ -47,11 +61,36 @@ style.textContent = `
     background: #0053E6;
     color: white;
     text-decoration: none;
-    padding: 11px 20px;
-    border-radius: 7px;
-    margin-top: 12px;
+    padding: 13px 23px;
+    border-radius: 9px;
+    margin-top: 18px;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+
+  .no-results a:hover {
+    background: #003DB0;
+    transform: translateY(-2px);
+  }
+
+  .no-results .help-text {
+    font-size: 13px;
+    margin-top: 22px;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 480px) {
+    .no-results {
+      padding: 32px 18px;
+      margin: 20px auto;
+    }
+
+    .no-results h2 {
+      font-size: 22px;
+    }
   }
 `;
+
 document.head.appendChild(style);
 
 async function searchProducts(query) {
@@ -89,16 +128,44 @@ async function searchProducts(query) {
     if (matches.length === 0) {
       results.innerHTML = `
         <div class="no-results">
-          <img
-            src="assets/images/no-results.png"
-            alt="Friendly robot looking for products"
-          >
-          <h2>Oops! Nothing here.</h2>
-          <p>We couldn't find products matching your search.</p>
-          <p>Try another search or explore our categories.</p>
-          <a href="index.html">Explore SamiaSells</a>
+
+          <div class="search-illustration">
+            <svg viewBox="0 0 48 48"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round">
+
+              <circle cx="21" cy="21" r="13"/>
+              <path d="M31 31 L42 42"/>
+              <path d="M16 17 L26 17"/>
+              <path d="M21 12 L21 22"/>
+
+            </svg>
+          </div>
+
+          <h2>Nothing turned up!</h2>
+
+          <p>
+            We searched high and low, but couldn't
+            find a match for your search.
+          </p>
+
+          <p>
+            Try another keyword or explore our collection.
+          </p>
+
+          <a href="index.html">
+            Explore SamiaSells →
+          </a>
+
+          <p class="help-text">
+            Can't find something? Let us know. ♥
+          </p>
+
         </div>
       `;
+
       return;
     }
 
@@ -152,7 +219,8 @@ async function searchProducts(query) {
 
   } catch (error) {
     console.error(error);
-    results.textContent = "Unable to load products. Please try again.";
+    results.textContent =
+      "Unable to load products. Please try again.";
   }
 }
 
