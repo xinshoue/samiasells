@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>404 - Well, This Is Awkward | SamiaSells</title>
+  <meta name="robots" content="noindex">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #F3F6FC;
+      color: #172033;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 22px 6%;
+    }
+
+    header a {
+      color: #172033;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+
+    header span {
+      color: #0053E6;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px 20px 65px;
+    }
+
+    .content {
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .illustration {
+      max-width: 390px;
+      width: 100%;
+      margin: 0 auto 20px;
+    }
+
+    .error-code {
+      color: #0053E6;
+      font-size: clamp(65px, 15vw, 95px);
+      font-weight: 900;
+      letter-spacing: -5px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 5vw, 34px);
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+
+    .description {
+      color: #667085;
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 410px;
+      margin: 0 auto 27px;
+    }
+
+    .home-button {
+      display: inline-block;
+      background: #0053E6;
+      color: white;
+      padding: 14px 25px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .home-button:hover {
+      background: #003DB0;
+      transform: translateY(-2px);
+    }
+
+    .contact {
+      margin-top: 28px;
+      font-size: 13px;
+      color: #788397;
+      line-height: 1.8;
+    }
+
+    .contact a {
+      color: #0053E6;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #98A2B3;
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 20px;
+      }
+
+      main {
+        padding-top: 15px;
+      }
+
+      .illustration {
+        max-width: 310px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="./index.html">Samia<span>Sells.</span></a>
+  </header>
+
+  <main>
+    <section class="content">
+
+      <div class="illustration">
+
+        <svg viewBox="0 0 400 230"
+             xmlns="http://www.w3.org/2000/svg"
+             fill="none"
+             stroke="#0053E6"
+             stroke-width="3"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+          <!-- Floating road -->
+          <path d="M15 175 H125 L155 190"/>
+          <path d="M15 187 H115"/>
+
+          <!-- Road markings -->
+          <path d="M30 181 H52 M70 181 H92"/>
+
+          <!-- Broken road edge -->
+          <path d="M125 175 L138 164 L145 178"/>
+
+          <!-- Flying car -->
+          <g transform="rotate(-13 250 125)">
+            <path d="M185 132 L195 102 Q198 94 210 94
+                     H276 Q286 94 293 105
+                     L315 132 Q322 136 320 148
+                     L316 157 H186 Z"/>
+
+            <!-- Windows -->
+            <path d="M205 102 L267 102 L282 127 H196 Z"/>
+
+            <!-- Wheels -->
+            <circle cx="207" cy="157" r="13" fill="#F3F6FC"/>
+            <circle cx="296" cy="157" r="13" fill="#F3F6FC"/>
+
+            <!-- Headlights -->
+            <path d="M311 137 L320 137"/>
+
+            <!-- Motion lines -->
+            <path d="M166 112 L148 106"/>
+            <path d="M165 128 L139 127"/>
+            <path d="M171 146 L153 151"/>
+          </g>
+
+          <!-- Question marks -->
+          <path d="M325 65 Q325 53 338 53 Q350 53 350 64
+                   Q350 73 337 80 L337 86"/>
+          <circle cx="337" cy="96" r="1.5" fill="#0053E6"/>
+
+          <path d="M88 65 Q88 57 97 57 Q106 57 106 65
+                   Q106 72 97 77 L97 82"/>
+          <circle cx="97" cy="91" r="1.5" fill="#0053E6"/>
+
+          <!-- Small floating debris -->
+          <path d="M155 72 L162 65 L169 72"/>
+          <path d="M350 176 L359 170"/>
+
+        </svg>
+
+      </div>
+
+      <div class="error-code">404</div>
+
+      <h1>Well, this is awkward.</h1>
+
+      <p class="description">
+        Looks like we've reached the end of the road.
+        The page you're looking for doesn't seem to exist.
+        Damn! How did we miss that?
+      </p>
+
+      <a href="./index.html" class="home-button">
+        Take me home →
+      </a>
+
+      <div class="contact">
+        Think something is missing?
+        <br>
+        <a href="./index.html#contact">
+          Let us know. We'd love to hear from you.
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    SamiaSells · Find it. Love it. Buy it.
+  </footer>
+
+</body>
+</html>
