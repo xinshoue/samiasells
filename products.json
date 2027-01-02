@@ -96,8 +96,24 @@
     "dealExpiry": "",
     "active": true
   },
-  {
+{
     "id": "product-007",
+    "name": "LEDVANCE Aero Master Neo Bldc Fans Ceiling",
+    "store": "Amazon",
+    "description": "LEDVANCE Aero Master Neo Bldc Fans Ceiling 1200mm with Remote | Ceiling Fan for Living Room | 5 Star Ceiling Fan | 50% Energy Saving | 100% Copper Winding | Reverse Mode | 3 Year Warranty.",
+    "image": "https://m.media-amazon.com/images/I/51rlK80dGvL._AC_AIweblab1006854,T4_FMavif_SF700,700_PQ69_.jpg?aicid=detailPage-mediaBlock",
+    "price": "₹2399",
+    "originalPrice": "4000",
+    "affiliateLink": "https://link.amazon/B0fju1kPg",
+    "categories": ["home-kitchen"],
+    "tags": ["ceiling fan", "ledvance", "5star", "home"],
+    "featured": true,
+    "deal": true,
+    "dealExpiry": "",
+    "active": true
+  },
+  {
+    "id": "product-008",
     "name": "OrganizeMee Stainless Steel Taco Holders",
     "store": "Amazon",
     "description": "Stainless steel taco holders for organizing and serving tacos.",
